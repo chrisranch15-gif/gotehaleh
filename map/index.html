@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Tehaleh Map — Parks, Trails, Post &amp; Pour, Schools &amp; The Retreat | Go Tehaleh</title>
+  <meta name="description" content="Explore Tehaleh on an interactive Topo and Satellite map: Discovery Park, Big Sky Park, Post &amp; Pour, The Trek Bike Park, dog parks, schools, and The Retreat at Glacier Pointe.">
+  <link rel="canonical" href="https://gotehaleh.com/map/">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="band" style="padding-top:28px">
+      <div class="wrap">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px">
+          <div>
+            <p class="eb">Explore Tehaleh</p>
+            <h1>Interactive Tehaleh Map</h1>
+            <p class="lede">Search 15 curated stops across Tehaleh’s 4,700 acres — toggle Topo or Satellite imagery, filter by activity, and get instant directions.</p>
+          </div>
+          <a class="pill sm" href="/developments/">View Development Tracker →</a>
+        </div>
+
+        <div class="map-shell">
+          <aside class="map-rail" aria-label="Search Tehaleh places">
+            <input type="search" class="inp" id="map-search" placeholder="Search parks, trails, schools, coffee…">
+            <div class="chip-row" id="map-cats"></div>
+            <div id="map-count" style="font-size:12px;color:var(--muted)"></div>
+            <div id="map-list" style="display:grid;gap:8px"></div>
+          </aside>
+
+          <div>
+            <div class="map-canvas-wrap">
+              <div class="map-toolbar">
+                <div class="chip-row">
+                  <button type="button" class="pill sm dark" id="layer-topo">Map (Topo)</button>
+                  <button type="button" class="pill sm" id="layer-sat">Satellite</button>
+                </div>
+                <div class="chip-row">
+                  <button type="button" class="pill sm" id="btn-tehaleh-day">Tehaleh Day Loop</button>
+                  <button type="button" class="pill sm" id="btn-surprise">Surprise me</button>
+                  <button type="button" class="pill sm" id="btn-whole">Whole community</button>
+                </div>
+              </div>
+              <div id="tehaleh-map" role="region" aria-label="Interactive Tehaleh map"></div>
+            </div>
+
+            <article class="selected-place-card" id="selected-place">
+              <img id="sp-img" src="/photos/teh-postpour-firepit.webp" alt="Post &amp; Pour">
+              <div style="padding:20px 22px;display:grid;gap:8px;align-content:center">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                  <span class="tag brass" id="sp-cat">Coffee &amp; gathering</span>
+                  <span style="font-size:12px;color:var(--muted)" id="sp-addr"></span>
+                </div>
+                <h2 id="sp-name" style="font-size:26px">Post &amp; Pour</h2>
+                <p id="sp-blurb" style="margin:0;font-size:14.5px;color:var(--muted)"></p>
+                <p id="sp-tip" style="margin:0;font-size:13.5px;color:var(--ink);padding-top:6px;border-top:1px solid var(--stone)"></p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+                  <a class="pill sm dark" id="sp-dir" href="#" target="_blank" rel="noopener">Get directions (Google Maps) ↗</a>
+                  <button type="button" class="pill sm" data-open-ask data-ask-topic="Homes near this Tehaleh spot">Homes near here</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/assets/data.js"></script>
+  <script src="/assets/site.js"></script>
+  <script>
+    (function () {
+      const places = (window.GOTEHALEH_DATA && window.GOTEHALEH_DATA.places) || [];
+      const categories = ['All', 'Parks & playgrounds', 'Trails & biking', 'Coffee & gathering', 'Dog parks', 'Schools', 'Coming soon'];
+      let activeCat = 'All';
+      let searchQ = '';
+      let selectedId = places[0]?.id || '';
+
+      // Initialize Leaflet with Esri World Topo & Esri World Imagery (same zero-cost editorial stack as myfoxisland.com)
+      const map = L.map('tehaleh-map', { zoomControl: true }).setView([47.1385, -122.1765], 14);
+      const topoLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19,
+        attribution: 'Tiles © Esri, HERE, Garmin, USGS · © OpenStreetMap contributors'
+      }).addTo(map);
+      const satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19,
+        attribution: 'Imagery © Esri, Maxar, Earthstar Geographics'
+      });
+
+      const topoBtn = document.getElementById('layer-topo');
+      const satBtn = document.getElementById('layer-sat');
+      topoBtn.onclick = () => {
+        if (map.hasLayer(satLayer)) map.removeLayer(satLayer);
+        if (!map.hasLayer(topoLayer)) topoLayer.addTo(map);
+        topoBtn.classList.add('dark');
+        satBtn.classList.remove('dark');
+      };
+      satBtn.onclick = () => {
+        if (map.hasLayer(topoLayer)) map.removeLayer(topoLayer);
+        if (!map.hasLayer(satLayer)) satLayer.addTo(map);
+        satBtn.classList.add('dark');
+        topoBtn.classList.remove('dark');
+      };
+
+      const markerById = new Map();
+      const markerLayer = L.layerGroup().addTo(map);
+
+      function makePinIcon(num, active) {
+        const bg = active ? '#C9A877' : '#16181A';
+        const fg = active ? '#16181A' : '#F7F5F1';
+        return L.divIcon({
+          className: 'gt-pin',
+          html: '<div style="width:28px;height:28px;border-radius:999px;background:' + bg + ';color:' + fg + ';border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.3);display:grid;place-items:center;font:700 12px Inter,sans-serif">' + num + '</div>',
+          iconSize: [28, 28],
+          iconAnchor: [14, 14]
+        });
+      }
+
+      function renderSelected(p) {
+        if (!p) return;
+        selectedId = p.id;
+        document.getElementById('sp-img').src = p.img;
+        document.getElementById('sp-img').alt = p.name;
+        document.getElementById('sp-cat').textContent = p.category;
+        document.getElementById('sp-addr').textContent = p.address;
+        document.getElementById('sp-name').textContent = p.num + '. ' + p.name;
+        document.getElementById('sp-blurb').textContent = p.blurb;
+        document.getElementById('sp-tip').innerHTML = '<strong>Local tip:</strong> ' + p.tip;
+        document.getElementById('sp-dir').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(p.lat + ',' + p.lng);
+        document.querySelectorAll('.map-list-item').forEach((el) => el.classList.toggle('active', el.dataset.pid === p.id));
+        markerById.forEach((m, id) => {
+          const item = places.find((x) => x.id === id);
+          if (item) m.setIcon(makePinIcon(item.num, id === p.id));
+        });
+      }
+
+      function getFiltered() {
+        return places.filter((p) => {
+          const catOk = activeCat === 'All' || p.category === activeCat;
+          const q = searchQ.toLowerCase();
+          const qOk = !q || (p.name + ' ' + p.category + ' ' + p.blurb + ' ' + p.address).toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+      }
+
+      function renderMapAndList() {
+        const list = getFiltered();
+        markerLayer.clearLayers();
+        markerById.clear();
+        list.forEach((p) => {
+          const m = L.marker([p.lat, p.lng], { icon: makePinIcon(p.num, p.id === selectedId) })
+            .addTo(markerLayer)
+            .bindTooltip(p.num + '. ' + p.name, { direction: 'top', offset: [0, -14] });
+          m.on('click', () => {
+            renderSelected(p);
+            map.panTo([p.lat, p.lng]);
+          });
+          markerById.set(p.id, m);
+        });
+        document.getElementById('map-count').textContent = list.length + ' stop' + (list.length === 1 ? '' : 's') + ' shown';
+        const listEl = document.getElementById('map-list');
+        listEl.innerHTML = list.map((p) =>
+          '<button type="button" class="map-list-item' + (p.id === selectedId ? ' active' : '') + '" data-pid="' + p.id + '">' +
+            '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong style="font-size:13.5px">' + p.num + '. ' + p.name + '</strong><span class="tag" style="font-size:10.5px">' + p.category.split(' ')[0] + '</span></div>' +
+            '<span style="font-size:12px;color:var(--muted)">' + p.address + '</span>' +
+          '</button>'
+        ).join('') || '<p style="font-size:13px;color:var(--muted)">No stops match that search.</p>';
+        listEl.querySelectorAll('[data-pid]').forEach((b) => {
+          b.onclick = () => {
+            const p = places.find((x) => x.id === b.dataset.pid);
+            if (!p) return;
+            renderSelected(p);
+            map.flyTo([p.lat, p.lng], 15, { duration: 0.6 });
+          };
+        });
+      }
+
+      const catsEl = document.getElementById('map-cats');
+      catsEl.innerHTML = categories.map((c) => '<button type="button" class="chip' + (c === 'All' ? ' active' : '') + '" data-cat="' + c + '" style="font-size:12px;padding:6px 11px">' + c + '</button>').join('');
+      catsEl.querySelectorAll('[data-cat]').forEach((b) => {
+        b.onclick = () => {
+          activeCat = b.dataset.cat;
+          catsEl.querySelectorAll('[data-cat]').forEach((x) => x.classList.toggle('active', x === b));
+          renderMapAndList();
+        };
+      });
+
+      document.getElementById('map-search').oninput = (e) => {
+        searchQ = e.target.value || '';
+        renderMapAndList();
+      };
+
+      document.getElementById('btn-whole').onclick = () => map.flyTo([47.1385, -122.1765], 14, { duration: 0.6 });
+      document.getElementById('btn-tehaleh-day').onclick = () => {
+        const stop = places.find((x) => x.id === 'post-pour') || places[0];
+        renderSelected(stop);
+        map.flyTo([stop.lat, stop.lng], 15, { duration: 0.6 });
+      };
+      document.getElementById('btn-surprise').onclick = () => {
+        const list = getFiltered();
+        if (!list.length) return;
+        const pick = list[Math.floor(Math.random() * list.length)];
+        renderSelected(pick);
+        map.flyTo([pick.lat, pick.lng], 15, { duration: 0.6 });
+      };
+
+      renderMapAndList();
+      renderSelected(places[0]);
+    })();
+  </script>
+</body>
+</html>

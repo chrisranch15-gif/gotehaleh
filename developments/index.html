@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tehaleh &amp; Bonney Lake Development Tracker — The Retreat 2027, Schools &amp; Roads | Go Tehaleh</title>
+  <meta name="description" content="Track major developments shaping Tehaleh and Bonney Lake: The Retreat at Glacier Pointe (opening 2027), the new Sumner-Bonney Lake middle school, Rhodes Lake Road corridor, retail parcels, and active builder phases.">
+  <link rel="canonical" href="https://gotehaleh.com/developments/">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="band" style="padding-top:30px">
+      <div class="wrap">
+        <p class="eb">Tehaleh Development Watch</p>
+        <h1>What’s being built in Tehaleh &amp; Bonney Lake.</h1>
+        <p class="lede">Every major project shaping daily life and long-term home values on the plateau — from The Retreat clubhouse opening in 2027 to the voter-approved middle school and Rhodes Lake Road upgrades.</p>
+
+        <!-- Featured Project Spotlight: The Retreat at Glacier Pointe -->
+        <article class="card" id="retreat-glacier-pointe" style="margin-top:24px;padding:0;overflow:hidden;border-color:var(--gold)">
+          <div class="grid-2" style="gap:0">
+            <img src="/photos/clubhouse-aerial.webp" alt="Aerial view of The Retreat at Glacier Pointe under construction in Tehaleh" style="width:100%;height:100%;min-height:300px;object-fit:cover">
+            <div style="padding:26px 28px;display:grid;gap:12px;align-content:center">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <span class="tag warn">Under Construction</span>
+                <span class="tag brass">Opening 2027</span>
+              </div>
+              <h2 style="font-size:30px">The Retreat at Glacier Pointe</h2>
+              <p style="margin:0;color:var(--muted);font-size:15px">Tehaleh’s flagship resident clubhouse campus is rising in Glacier Pointe with front-row Mount Rainier views:</p>
+              <ul style="margin:0;padding-left:18px;font-size:14.5px;display:grid;gap:5px">
+                <li><strong>8,337 sq ft main clubhouse</strong> + Tehaleh Community Life (Cohere) hub</li>
+                <li><strong>5,773 sq ft fitness center</strong> with wellness &amp; training spaces</li>
+                <li><strong>2 outdoor pickleball courts</strong> + 1,218 sq ft indoor lounge</li>
+                <li><strong>Full-service café &amp; bar</strong> + Mount Rainier view lawn</li>
+                <li><strong>2 adjacent public retail parcels</strong> for future neighborhood shops</li>
+              </ul>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+                <a class="pill sm dark" href="/map/">See on Tehaleh Map →</a>
+                <button type="button" class="pill sm" data-open-ask data-ask-topic="The Retreat at Glacier Pointe updates">Get Retreat &amp; Glacier Pointe updates</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Filter Bar -->
+        <div style="margin-top:34px;display:grid;gap:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <h2 style="font-size:28px">All Tracked Projects</h2>
+            <div class="chip-row" id="dev-status-filters">
+              <button type="button" class="chip active" data-st="All">All statuses</button>
+              <button type="button" class="chip" data-st="Under Construction">Under Construction</button>
+              <button type="button" class="chip" data-st="In Design / Planned">In Design / Planned</button>
+              <button type="button" class="chip" data-st="Open / Complete">Open / Complete</button>
+            </div>
+          </div>
+          <div class="chip-row" id="dev-area-filters"></div>
+        </div>
+
+        <div class="grid-2" id="dev-grid" style="margin-top:18px"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/assets/data.js"></script>
+  <script src="/assets/site.js"></script>
+  <script>
+    (function () {
+      const items = (window.GOTEHALEH_DATA && window.GOTEHALEH_DATA.developments) || [];
+      const areas = ['All', 'Glacier Pointe', 'Schools', 'Roads & Transit', 'Builder Phases', 'Trails & Parks', 'Bonney Lake'];
+      let activeArea = 'All';
+      let activeStatus = 'All';
+
+      const areaEl = document.getElementById('dev-area-filters');
+      areaEl.innerHTML = areas.map((a) => '<button type="button" class="chip' + (a === 'All' ? ' active' : '') + '" data-area="' + a + '" style="font-size:12.5px;padding:6px 12px">' + a + '</button>').join('');
+      areaEl.querySelectorAll('[data-area]').forEach((b) => {
+        b.onclick = () => {
+          activeArea = b.dataset.area;
+          areaEl.querySelectorAll('[data-area]').forEach((x) => x.classList.toggle('active', x === b));
+          render();
+        };
+      });
+
+      document.querySelectorAll('#dev-status-filters [data-st]').forEach((b) => {
+        b.onclick = () => {
+          activeStatus = b.dataset.st;
+          document.querySelectorAll('#dev-status-filters [data-st]').forEach((x) => x.classList.toggle('active', x === b));
+          render();
+        };
+      });
+
+      function render() {
+        const filtered = items.filter((d) =>
+          (activeArea === 'All' || d.area === activeArea) &&
+          (activeStatus === 'All' || d.status === activeStatus)
+        );
+        document.getElementById('dev-grid').innerHTML = filtered.map((d) =>
+          '<article class="dev-card" id="' + d.id + '">' +
+            '<div>' +
+              '<img src="' + d.img + '" alt="' + d.title + '" loading="lazy">' +
+              '<div class="dev-body">' +
+                '<div class="dev-meta"><span class="tag ' + d.statusKind + '">' + d.status + '</span><span class="tag">' + d.area + '</span></div>' +
+                '<h3>' + d.title + '</h3>' +
+                '<div style="font-size:12.5px;color:var(--brass);font-weight:600">' + d.timeline + '</div>' +
+                '<p style="margin:0;font-size:14.5px;color:var(--muted)">' + d.summary + '</p>' +
+                '<p style="margin:4px 0 0;font-size:13.5px;color:var(--ink);padding-top:8px;border-top:1px solid var(--stone)"><strong>Why it matters:</strong> ' + d.impact + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div style="padding:0 20px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted)">' +
+              '<span>Source: ' + d.source + '</span>' +
+              '<button type="button" class="pill sm" data-open-ask data-ask-topic="Update on ' + d.title + '">Ask Chris →</button>' +
+            '</div>' +
+          '</article>'
+        ).join('') || '<div class="card"><p style="margin:0;color:var(--muted)">No projects match that filter combination.</p></div>';
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

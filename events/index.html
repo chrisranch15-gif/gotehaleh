@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tehaleh Events &amp; Community Calendar | Go Tehaleh</title>
+  <meta name="description" content="Recurring gatherings, Discovery Park events, Post &amp; Pour trail walks, Trek Bike Park rides, and seasonal Bonney Lake happenings around Tehaleh.">
+  <link rel="canonical" href="https://gotehaleh.com/events/">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="band" style="padding-top:30px">
+      <div class="wrap">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap">
+          <div>
+            <p class="eb">Community Calendar</p>
+            <h1>What’s happening around Tehaleh.</h1>
+            <p class="lede">Save local stops and recurring gatherings to your browser list — no sign-in required.</p>
+          </div>
+          <button type="button" class="pill sm" data-open-ask data-ask-topic="Submit a Tehaleh community event">Submit an event →</button>
+        </div>
+
+        <div class="chip-row" id="ev-filters" style="margin-top:20px">
+          <button type="button" class="chip active" data-evf="All">All events</button>
+          <button type="button" class="chip" data-evf="Highlights">Highlights</button>
+          <button type="button" class="chip" data-evf="Weekly & Recurring">Weekly &amp; Recurring</button>
+          <button type="button" class="chip" data-evf="Seasonal">Seasonal</button>
+          <button type="button" class="chip" data-evf="Saved">Saved (<span id="ev-saved-ct">0</span>)</button>
+        </div>
+
+        <div class="grid-2" id="ev-grid" style="margin-top:18px"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/assets/data.js"></script>
+  <script src="/assets/site.js"></script>
+  <script>
+    (function () {
+      const events = (window.GOTEHALEH_DATA && window.GOTEHALEH_DATA.events) || [];
+      let filter = 'All';
+      function getSaved() {
+        try { return new Set(JSON.parse(localStorage.getItem('gt_saved_events') || '[]')); } catch { return new Set(); }
+      }
+      function setSaved(s) {
+        try { localStorage.setItem('gt_saved_events', JSON.stringify([...s])); } catch {}
+      }
+      function render() {
+        const saved = getSaved();
+        document.getElementById('ev-saved-ct').textContent = String(saved.size);
+        const list = events.filter((e) => filter === 'All' || (filter === 'Saved' ? saved.has(e.id) : e.category === filter));
+        document.getElementById('ev-grid').innerHTML = list.map((e) => {
+          const isSaved = saved.has(e.id);
+          return '<article class="card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
+              '<span class="tag brass">' + e.category + '</span>' +
+              '<button type="button" class="pill sm' + (isSaved ? ' dark' : '') + '" data-save-ev="' + e.id + '">' + (isSaved ? 'Saved ✓' : '+ Save to list') + '</button>' +
+            '</div>' +
+            '<h3>' + e.title + '</h3>' +
+            '<div style="font-size:13px;color:var(--brass);font-weight:600">' + e.when + ' · ' + e.where + '</div>' +
+            '<p style="margin:0;font-size:14.5px;color:var(--muted)">' + e.desc + '</p>' +
+          '</article>';
+        }).join('') || '<div class="card"><p style="margin:0;color:var(--muted)">No saved events yet. Tap “+ Save to list” on any event to keep it handy.</p></div>';
+        document.querySelectorAll('[data-save-ev]').forEach((b) => {
+          b.onclick = () => {
+            const s = getSaved();
+            const id = b.dataset.saveEv;
+            if (s.has(id)) s.delete(id); else s.add(id);
+            setSaved(s);
+            render();
+          };
+        });
+      }
+      document.querySelectorAll('#ev-filters [data-evf]').forEach((b) => {
+        b.onclick = () => {
+          filter = b.dataset.evf;
+          document.querySelectorAll('#ev-filters [data-evf]').forEach((x) => x.classList.toggle('active', x === b));
+          render();
+        };
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

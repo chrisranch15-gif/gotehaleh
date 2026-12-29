@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tehaleh Real Estate Market Update &amp; Home Value Guide | Go Tehaleh</title>
+  <meta name="description" content="How Tehaleh townhomes, single-family homes, Trilogy 55+, and Mount Rainier view homes are trading in Bonney Lake WA — plus Tehaleh vs. Bonney Lake pricing and custom CMA requests.">
+  <link rel="canonical" href="https://gotehaleh.com/market-update/">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="band" style="padding-top:30px">
+      <div class="wrap">
+        <p class="eb">Tehaleh Market Report</p>
+        <h1>How Tehaleh homes are actually trading.</h1>
+        <p class="lede">Broad Bonney Lake averages blur together lakefront lots, older ranches, new construction, and townhomes with sub-HOA dues. Here is how each Tehaleh tier behaves right now.</p>
+
+        <div class="grid-3" style="margin-top:24px">
+          <div class="card">
+            <span class="tag brass" style="width:fit-content">Townhomes &amp; Attached</span>
+            <div class="stat-v" style="margin-top:4px">$430K – $500K</div>
+            <p style="margin:0;font-size:14px;color:var(--muted)">Pricing is tied tightly to monthly payment impact from sub-association dues (~$300+/mo on top of master HOA). Sharp pricing moves in ~20 days; overpriced units linger 60–100+ days.</p>
+          </div>
+          <div class="card">
+            <span class="tag ok" style="width:fit-content">Core Single-Family</span>
+            <div class="stat-v" style="margin-top:4px">$525K – $785K</div>
+            <p style="margin:0;font-size:14px;color:var(--muted)">Turnkey resales with A/C, fencing, window blinds, and greenbelt privacy consistently outperform bare builder homes when photographed and priced cleanly.</p>
+          </div>
+          <div class="card">
+            <span class="tag" style="width:fit-content">Trilogy 55+ &amp; View Homes</span>
+            <div class="stat-v" style="margin-top:4px">$700K – $1.15M+</div>
+            <p style="margin:0;font-size:14px;color:var(--muted)">Single-level Trilogy homes and unobstructed Rainier-view lots draw relocation buyers from across Puget Sound who prioritize low maintenance and trails.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band stone">
+      <div class="wrap">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap">
+          <div>
+            <p class="eb">Interactive Price-Band Explorer</p>
+            <h2>Explore your tier.</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="chip active" data-m-mode="buying">Buying in Tehaleh</button>
+            <button type="button" class="chip" data-m-mode="selling">Selling in Tehaleh</button>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px">
+            <div id="m-val" style="font-family:var(--serif);font-size:40px">$575,000</div>
+            <span class="tag brass" id="m-lbl"></span>
+          </div>
+          <input type="range" class="range-slider" id="m-slider" min="430000" max="1150000" step="10000" value="575000" aria-label="Target price">
+          <p id="m-note" style="margin:8px 0 0;font-size:15.5px;color:var(--ink)"></p>
+          <div style="font-size:13px;color:var(--muted)">Typical days on market in this tier: <strong id="m-dom" style="color:var(--ink)"></strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="home-worth">
+      <div class="wrap grid-2">
+        <article class="card">
+          <p class="eb">For Tehaleh Homeowners</p>
+          <h2>What’s my Tehaleh home actually worth?</h2>
+          <p style="margin:0;color:var(--muted);font-size:15px">Automated online estimates routinely miss greenbelt backing, Mount Rainier view corridors, Trilogy vs. all-ages HOA adjustments, and active builder incentives two streets away. Chris prepares a custom, private CMA &amp; Launch Plan built from live NWMLS comparables.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <button type="button" class="pill dark" data-open-ask data-ask-topic="Custom Tehaleh CMA & Home Value">Request a Private CMA</button>
+            <a class="pill" href="tel:+12533355630">Call (253) 335-5630</a>
+          </div>
+        </article>
+
+        <article class="card" id="off-market">
+          <p class="eb">For Tehaleh Buyers</p>
+          <h2>Looking for a specific village, lot, or off-market fit?</h2>
+          <p style="margin:0;color:var(--muted);font-size:15px">Some of the best Tehaleh greenbelt homes, townhomes, and Trilogy single-level layouts line up before they ever hit public portals. Share your target village, budget, and timing — Chris watches both NWMLS and upcoming neighborhood listings.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <button type="button" class="pill gold" data-open-ask data-ask-topic="Off-Market Tehaleh Home Search">Start Off-Market Search</button>
+            <a class="pill" href="/ownership/">Read Before You Buy →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/assets/data.js"></script>
+  <script src="/assets/site.js"></script>
+  <script>
+    (function () {
+      const bands = (window.GOTEHALEH_DATA && window.GOTEHALEH_DATA.priceBands) || [];
+      let mode = 'buying';
+      const slider = document.getElementById('m-slider');
+      function update() {
+        const v = Number(slider.value || 575000);
+        document.getElementById('m-val').textContent = '$' + v.toLocaleString('en-US') + (v >= 1150000 ? '+' : '');
+        const b = bands.find((x) => v >= x.min && v <= x.max) || bands[bands.length - 1];
+        if (!b) return;
+        document.getElementById('m-lbl').textContent = b.label;
+        document.getElementById('m-note').textContent = mode === 'buying' ? b.buyingNote : b.sellingNote;
+        document.getElementById('m-dom').textContent = b.typicalDom;
+      }
+      slider.oninput = update;
+      document.querySelectorAll('[data-m-mode]').forEach((btn) => {
+        btn.onclick = () => {
+          mode = btn.dataset.mMode;
+          document.querySelectorAll('[data-m-mode]').forEach((x) => x.classList.toggle('active', x === btn));
+          update();
+        };
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tehaleh Villages &amp; Micro-Areas — Discovery Park, Glacier Pointe, Trilogy 55+ | Go Tehaleh</title>
+  <meta name="description" content="Field notes on Tehaleh’s distinct neighborhoods: Discovery Park &amp; townhomes, Glacier Pointe (home of The Retreat 2027), Trilogy 55+, and North/Central Tehaleh near Post &amp; Pour.">
+  <link rel="canonical" href="https://gotehaleh.com/neighborhoods/">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="band" style="padding-top:30px">
+      <div class="wrap">
+        <p class="eb">Villages &amp; Micro-Areas</p>
+        <h1>Choosing the right pocket of Tehaleh.</h1>
+        <p class="lede">Across 4,700 acres, Tehaleh feels very different depending on whether you are walking to Discovery Park, building near The Retreat in Glacier Pointe, or living in Trilogy 55+.</p>
+
+        <div id="villages-list" style="display:grid;gap:22px;margin-top:26px"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/assets/data.js"></script>
+  <script src="/assets/site.js"></script>
+  <script>
+    (function () {
+      const list = (window.GOTEHALEH_DATA && window.GOTEHALEH_DATA.villages) || [];
+      document.getElementById('villages-list').innerHTML = list.map((v) =>
+        '<article class="card" id="' + v.id + '" style="padding:0;overflow:hidden">' +
+          '<div class="grid-2" style="gap:0">' +
+            '<img src="' + v.img + '" alt="' + v.name + '" style="width:100%;height:100%;min-height:280px;object-fit:cover" loading="lazy">' +
+            '<div style="padding:26px 28px;display:grid;gap:12px;align-content:center">' +
+              '<span class="tag brass" style="width:fit-content">' + v.tag + '</span>' +
+              '<h2 style="font-size:30px">' + v.name + '</h2>' +
+              '<p style="margin:0;color:var(--muted)">' + v.summary + '</p>' +
+              '<ul style="margin:0;padding-left:18px;font-size:14.5px;display:grid;gap:6px">' + v.notes.map((n) => '<li>' + n + '</li>').join('') + '</ul>' +
+              '<div style="font-size:13px;color:var(--brass);font-weight:600">Schools: ' + v.schools + '</div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">' +
+                '<a class="pill sm dark" href="/map/">See on Map →</a>' +
+                '<button type="button" class="pill sm" data-open-ask data-ask-topic="Homes in ' + v.name + ' (Tehaleh)">Ask Chris about ' + v.name + '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      ).join('');
+    })();
+  </script>
+</body>
+</html>

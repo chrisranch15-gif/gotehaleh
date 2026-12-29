@@ -1,13 +1,20 @@
-# Life in Tehaleh — a guide from The Ranch Real Estate Group
+# Go Tehaleh — Local Guide, Interactive Map & Development Tracker
 
-> Tehaleh (pronounced TAY-ha-lay) is a master-planned community of about 4,700 acres immediately south of Bonney Lake, Washington (ZIP 98391), owned by Brookfield Properties, with 40+ miles of connected trails, 18 parks, Post & Pour, and The Retreat clubhouse planned for 2027. Written by Chris Ranch, a former Tehaleh resident and listing agent.
+> Go Tehaleh (https://gotehaleh.com) is an independent local community hub for Tehaleh (pronounced TAY-ha-lay), a ~4,700-acre master-planned community immediately south of Bonney Lake, Washington (ZIP 98391). Authored by Chris Ranch, a former Tehaleh resident and real estate broker with The Ranch Real Estate Group (Keller Williams Realty Puget Sound).
 
-- [The guide](https://gotehaleh.com/): every chapter, the at-a-glance facts and a sourced FAQ
-- [Home for sale in Tehaleh: 19917 145th St E](https://homes.ranchpnw.com/19917)
+## Pages
+- [Today in Tehaleh](https://gotehaleh.com/): live weather & sunset, photo gallery, village switcher, and interactive price-band guide
+- [Interactive Tehaleh Map](https://gotehaleh.com/map/): Topo and Satellite explorer covering 15 curated parks, trails, Post & Pour, The Trek Bike Park, dog parks, schools, and The Retreat
+- [Tehaleh & Bonney Lake Development Tracker](https://gotehaleh.com/developments/): filterable tracker covering The Retreat at Glacier Pointe (opening 2027), the new Sumner-Bonney Lake middle school (Nov 2024 Prop 1 bond), Rhodes Lake Road corridor upgrades, retail parcels, and active builder phases
+- [Tehaleh Market Update](https://gotehaleh.com/market-update/): interactive Buying/Selling price-band guide covering townhomes, single-family homes, Trilogy 55+, and Rainier-view homes
+- [Villages & Micro-Areas](https://gotehaleh.com/neighborhoods/): field notes on Discovery Park, Glacier Pointe, Trilogy at Tehaleh (55+), and North/Central Tehaleh (Post & Pour / Big Sky)
+- [Before You Buy in Tehaleh](https://gotehaleh.com/ownership/): Master HOA vs. townhome sub-association dues, Sumner-Bonney Lake vs. Orting school district split, new construction vs. resale, and honest commute times
+- [Community Calendar](https://gotehaleh.com/events/): recurring gatherings, Discovery Park concerts, Post & Pour walks, and seasonal Bonney Lake events
+- [Meet Chris Ranch & Sources](https://gotehaleh.com/about/): author background, direct contact ((253) 335-5630), and verified public sources
 
-## Key facts (sourced on the page)
-- About 4,700 acres; more than 1,800 acres planned as parks, trails and open space; up to 9,700 homes planned
-- 40+ miles of trails that connect into one network; 18 parks; Trek Bike Park with 17 trails; Hounds Hollow off-leash dog park
-- The Retreat at Glacier Pointe: resident clubhouse planned for 2027 — clubhouse, 5,773 sq ft fitness center, two pickleball courts, café, lawn with Mount Rainier views
-- Schools: split between the Sumner-Bonney Lake and Orting school districts
-- About 21 miles to Tacoma, 43 to Seattle, 35 to Sea-Tac; Bonney Lake Costco about 12 minutes away
+## Key Sourced Facts
+- ~4,700 acres; 1,800+ acres preserved as parks, trails, and open space; up to 9,700 homes planned (Brookfield Properties)
+- 40+ miles of connected trails; 18 parks; The Trek Bike Park (17 trails); Hounds Hollow and Ruff 'N' Tumble off-leash dog parks
+- The Retreat at Glacier Pointe (opening 2027): 8,337 sq ft clubhouse, 5,773 sq ft fitness center, 2 pickleball courts + 1,218 sq ft lounge, full-service café & bar, Rainier view lawn, and 2 adjacent public retail parcels
+- Schools: split between Sumner-Bonney Lake School District (Donald Eismann Elementary, Tehaleh Heights Elementary, plus new Tehaleh middle school funded by the Nov 2024 $732M Prop 1 bond) and Orting School District (southern parcels)
+- Commute & errands: ~12 minutes to Bonney Lake Costco, ~21 miles to Tacoma, ~35 miles to Sea-Tac Airport, ~43 miles to Seattle
