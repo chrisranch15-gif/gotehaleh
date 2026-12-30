@@ -11,8 +11,31 @@
     email: 'chrisranch@kw.com'
   };
   const OFFICE_LEAD_API = 'https://office.ranchpnw.com/api/public/guides/tehaleh/lead';
+  const OFFICE_TELEMETRY_API = 'https://office.ranchpnw.com/api/public/telemetry';
   const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps?cid=13168785543785810551';
   const ZILLOW_URL = 'https://www.zillow.com/profile/chrisranch';
+
+  function trackEvent(eventType, eventLabel) {
+    try {
+      const sp = new URLSearchParams(location.search);
+      const payload = JSON.stringify({
+        site_host: location.hostname || 'gotehaleh.com',
+        path: (location.pathname || '/').replace(/\/index\.html$/, '/'),
+        event_type: eventType || 'pageview',
+        event_label: String(eventLabel || '').slice(0, 120),
+        referrer: document.referrer || '',
+        utm_source: sp.get('utm_source') || '',
+        utm_medium: sp.get('utm_medium') || '',
+        utm_campaign: sp.get('utm_campaign') || ''
+      });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(OFFICE_TELEMETRY_API, new Blob([payload], { type: 'text/plain' }));
+      } else {
+        fetch(OFFICE_TELEMETRY_API, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: payload, keepalive: true }).catch(() => {});
+      }
+    } catch {}
+  }
+  window.GOTEHALEH_TRACK = trackEvent;
 
   async function submitTehalehLead({ name, email, phone, intent, message, website = '', source = '' }) {
     const res = await fetch(OFFICE_LEAD_API, {
@@ -30,6 +53,7 @@
     });
     const j = await res.json().catch(() => ({}));
     if (!res.ok || !j.ok) throw new Error(j.error || 'Could not send right now.');
+    trackEvent('lead_submit', intent || 'Tehaleh Inquiry');
     return j;
   }
   window.GOTEHALEH_SUBMIT_LEAD = submitTehalehLead;
@@ -341,5 +365,26 @@
     renderHeaderAndFooter();
     applyTheme();
     loadLiveConditions();
+    trackEvent('pageview', getActiveRoute());
+    document.addEventListener('click', (ev) => {
+      const el = ev.target && ev.target.closest ? ev.target.closest('a,button') : null;
+      if (!el) return;
+      if (el.hasAttribute('data-open-ask')) {
+        return trackEvent('cta_click', el.dataset.askIntent || 'ask_chris');
+      }
+      const href = el.getAttribute('href') || '';
+      if (href.startsWith('tel:') || href.startsWith('sms:')) {
+        return trackEvent('phone_click', href.startsWith('sms:') ? 'sms' : 'tel');
+      }
+      if (href.includes('google.com/maps')) {
+        return trackEvent('reviews_click', 'google_reviews');
+      }
+      if (href.startsWith('/unlisted')) {
+        return trackEvent('cta_click', 'nav_unlisted');
+      }
+      if (href.startsWith('http') && !href.includes('gotehaleh.com')) {
+        return trackEvent('outbound_click', href.slice(0, 120));
+      }
+    });
   });
 })();
