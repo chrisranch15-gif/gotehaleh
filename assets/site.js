@@ -1,4 +1,4 @@
-// Shared Navigation, Theme Toggle, Live Utility Bar, and Ask Chris Modal for gotehaleh.com
+// Shared Navigation, Theme Toggle, Live Utility Bar, Persistent Unlisted CTA Band, and Office-Connected Ask Chris Modal for gotehaleh.com
 (function () {
   const DATA = window.GOTEHALEH_DATA || {};
   const AGENT = DATA.agent || {
@@ -10,11 +10,35 @@
     smsHref: 'sms:+12533355630',
     email: 'chrisranch@kw.com'
   };
+  const OFFICE_LEAD_API = 'https://office.ranchpnw.com/api/public/guides/tehaleh/lead';
+  const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps?cid=13168785543785810551';
+  const ZILLOW_URL = 'https://www.zillow.com/profile/chrisranch';
+
+  async function submitTehalehLead({ name, email, phone, intent, message, website = '', source = '' }) {
+    const res = await fetch(OFFICE_LEAD_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: String(name || '').trim(),
+        email: String(email || '').trim(),
+        phone: String(phone || '').trim(),
+        intent: String(intent || 'Tehaleh Inquiry').trim(),
+        message: String(message || '').trim(),
+        website: String(website || ''),
+        source: source || ('gotehaleh.com' + (location.pathname || '/'))
+      })
+    });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok || !j.ok) throw new Error(j.error || 'Could not send right now.');
+    return j;
+  }
+  window.GOTEHALEH_SUBMIT_LEAD = submitTehalehLead;
 
   function getActiveRoute() {
     const p = (location.pathname || '/').replace(/\/index\.html$/, '/');
     if (p.startsWith('/map')) return 'map';
     if (p.startsWith('/developments')) return 'developments';
+    if (p.startsWith('/unlisted')) return 'unlisted';
     if (p.startsWith('/events')) return 'events';
     if (p.startsWith('/market-update')) return 'market';
     if (p.startsWith('/neighborhoods')) return 'neighborhoods';
@@ -23,7 +47,6 @@
     return 'today';
   }
 
-  // Theme management (auto / light / dark)
   function applyTheme(mode) {
     const m = mode || localStorage.getItem('gt_theme') || 'auto';
     let effective = m;
@@ -59,12 +82,12 @@
               <a class="nav-a${route === 'today' ? ' active' : ''}" href="/">Today</a>
               <a class="nav-a${route === 'map' ? ' active' : ''}" href="/map/">Explore</a>
               <a class="nav-a${route === 'developments' ? ' active' : ''}" href="/developments/">Developments</a>
-              <a class="nav-a${route === 'events' ? ' active' : ''}" href="/events/">Calendar</a>
+              <a class="nav-a${route === 'unlisted' ? ' active' : ''}" href="/unlisted/">Unlisted</a>
               <a class="nav-a${route === 'market' ? ' active' : ''}" href="/market-update/">Market</a>
             </nav>
             <div class="hdr-acts">
               <button type="button" class="pill sm" id="gt-theme-btn" title="Switch theme">Theme · Auto</button>
-              <button type="button" class="pill sm dark" data-open-ask>Ask Chris</button>
+              <button type="button" class="pill sm dark" data-open-ask data-ask-intent="Unlisted / Before-Market Access">Ask Chris</button>
               <button type="button" class="pill sm" id="gt-more-btn" aria-haspopup="dialog">Explore more ▾</button>
             </div>
           </div>
@@ -73,8 +96,8 @@
           <div class="util-bar-in">
             <span class="util-item"><span class="util-dot"></span><strong id="util-weather">Bonney Lake · Loading weather…</strong></span>
             <span class="util-item">Sunset: <strong id="util-sunset">—</strong></span>
+            <a class="util-item" href="/unlisted/">Unlisted Vault: <strong>Before-market Tehaleh access →</strong></a>
             <a class="util-item" href="/developments/#retreat-glacier-pointe">The Retreat: <strong>Opening 2027 →</strong></a>
-            <a class="util-item" href="/developments/#rhodes-lake-corridor">Roads: <strong>Rhodes Lake / SR-410 →</strong></a>
             <a class="util-item" href="/map/">Trails &amp; Parks: <strong>40+ mi · 18 parks →</strong></a>
           </div>
         </div>
@@ -83,7 +106,30 @@
 
     const footMount = document.getElementById('site-footer');
     if (footMount) {
+      const unlistedCtaBand = route === 'unlisted'
+        ? ''
+        : `
+        <section class="band" style="padding:36px 0">
+          <div class="wrap">
+            <div style="background:#16191B;color:#F7F5F1;border-radius:22px;padding:clamp(26px,4vw,42px);display:grid;gap:22px;border:1px solid rgba(255,255,255,.1)">
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap">
+                <div style="max-width:640px">
+                  <p class="eb" style="color:#C9A877;margin:0">Unlisted &amp; Before-Market Access · ${AGENT.team}</p>
+                  <h2 style="margin:8px 0 8px;color:#fff;font-size:clamp(24px,3.2vw,36px)">Regional brokerage reach. Boutique accountability.</h2>
+                  <p style="margin:0;font-size:15px;color:#CFC9C0;line-height:1.6">Backed by 9+ family-owned Puget Sound offices (600+ agents) and 5.0 ★ across 84+ Google Reviews. Get early access to unlisted &amp; coming-soon Tehaleh homes, or request a private, data-backed market analysis directly from Chris Ranch.</p>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                  <button type="button" class="pill gold" data-open-ask data-ask-intent="Unlisted / Before-Market Access" data-ask-topic="Unlisted Tehaleh Homes">Request Unlisted Access →</button>
+                  <button type="button" class="pill" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.26)" data-open-ask data-ask-intent="Private Tehaleh Market Analysis" data-ask-topic="Tehaleh Home Valuation">What’s My Home Worth?</button>
+                  <a class="pill" style="background:transparent;color:#E7D7BF;border-color:rgba(231,215,191,.35)" href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">5.0 ★ · 84+ Google Reviews ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>`;
+
       footMount.innerHTML = `
+        ${unlistedCtaBand}
         <footer class="site-foot">
           <div class="wrap">
             <div class="foot-grid">
@@ -95,10 +141,11 @@
                     <div class="brand-sub">An independent local guide by ${AGENT.team}</div>
                   </div>
                 </div>
-                <p style="margin:0 0 12px;max-width:340px">Written from firsthand experience living in Tehaleh — honest neighborhood notes, parks, trails, development tracking, and real estate guidance for Bonney Lake (98391).</p>
+                <p style="margin:0 0 12px;max-width:340px">Written from firsthand experience living in Tehaleh — honest neighborhood notes, parks, trails, development tracking, unlisted access, and real estate guidance for Bonney Lake (98391).</p>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
                   <a class="pill sm dark" href="${AGENT.phoneHref}">Call ${AGENT.phoneDisplay}</a>
                   <a class="pill sm" href="${AGENT.smsHref}">Text Chris</a>
+                  <a class="pill sm" href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">Google Reviews ↗</a>
                 </div>
               </div>
               <div class="foot-col">
@@ -110,21 +157,22 @@
               </div>
               <div class="foot-col">
                 <h4>Moving &amp; Ownership</h4>
+                <a href="/unlisted/">Unlisted &amp; Before-Market Access</a>
                 <a href="/neighborhoods/">Villages &amp; Micro-Areas</a>
                 <a href="/ownership/">Before You Buy (HOA &amp; Schools)</a>
                 <a href="/market-update/">Tehaleh Market Update</a>
-                <a href="/about/">Meet Chris Ranch &amp; Sources</a>
               </div>
               <div class="foot-col">
                 <h4>Work with Chris</h4>
-                <a href="/market-update/#home-worth">What’s my Tehaleh home worth?</a>
-                <a href="/market-update/#off-market">Off-market Tehaleh search</a>
+                <a href="/unlisted/#quiet-sale">Explore a quiet / off-market sale</a>
+                <a href="/about/">Meet Chris Ranch &amp; Sources</a>
+                <a href="${ZILLOW_URL}" target="_blank" rel="noopener">Zillow Profile ↗</a>
                 <a href="https://ranchpnw.com" target="_blank" rel="noopener">The Ranch Real Estate Group ↗</a>
                 <a href="https://myfoxisland.com" target="_blank" rel="noopener">Sister Guide: MyFoxIsland.com ↗</a>
               </div>
             </div>
             <div class="foot-bottom">
-              <span><strong>${AGENT.name}</strong> · ${AGENT.team} · ${AGENT.brokerage} · Equal Housing Opportunity.</span>
+              <span><strong>${AGENT.name}</strong> · ${AGENT.team} · ${AGENT.brokerage} · 9+ Family-Owned Puget Sound Locations · Equal Housing Opportunity.</span>
               <span>Independent local resource — not affiliated with Brookfield Properties or the Tehaleh HOA.</span>
             </div>
           </div>
@@ -132,59 +180,62 @@
       `;
     }
 
-    // Shared Explore More Drawer + Ask Chris Modal
     if (!document.getElementById('gt-drawer')) {
       const overlay = document.createElement('div');
       overlay.innerHTML = `
         <div class="drawer-back" id="gt-drawer" aria-hidden="true">
           <div class="drawer-card" role="dialog" aria-modal="true" aria-label="Explore Go Tehaleh">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-              <div><p class="eb" style="margin:0">Directory</p><h2 style="font-size:26px">Explore Go Tehaleh</h2></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+              <strong style="font-size:15px">Explore Go Tehaleh</strong>
               <button type="button" class="pill sm" id="gt-drawer-close">Close</button>
             </div>
-            <div class="drawer-cols">
-              <div class="drawer-col">
-                <h4>Tehaleh Life</h4>
-                <a href="/">Today in Tehaleh</a>
-                <a href="/map/">Interactive Tehaleh Map</a>
-                <a href="/events/">Community Calendar</a>
-                <a href="/developments/">Development Tracker</a>
-                <a href="/developments/#retreat-glacier-pointe">The Retreat (Opening 2027)</a>
-              </div>
-              <div class="drawer-col">
-                <h4>Moving &amp; Ownership</h4>
-                <a href="/neighborhoods/">Villages &amp; Micro-Areas</a>
-                <a href="/ownership/">Before You Buy</a>
-                <a href="/ownership/#hoa-dues">Master HOA vs. Townhome Dues</a>
-                <a href="/ownership/#schools">Sumner-Bonney Lake vs. Orting Schools</a>
-                <a href="/ownership/#commute">Commute &amp; Drive Times</a>
-              </div>
-              <div class="drawer-col">
-                <h4>Market &amp; Chris Ranch</h4>
-                <a href="/market-update/">Tehaleh Market Update</a>
-                <a href="/market-update/#home-worth">What’s my home worth?</a>
-                <a href="/market-update/#off-market">Off-market search</a>
-                <a href="/about/">Meet Chris Ranch &amp; Sources</a>
-              </div>
+            <div class="drawer-links">
+              <a href="/"><strong>Today in Tehaleh</strong><span>Live weather, villages, price guide</span></a>
+              <a href="/unlisted/"><strong>Unlisted &amp; Before-Market Access</strong><span>Off-market buyer alerts &amp; quiet sales</span></a>
+              <a href="/map/"><strong>Interactive Map</strong><span>15 parks, trails, dog parks &amp; schools</span></a>
+              <a href="/developments/"><strong>Development Tracker</strong><span>The Retreat 2027, new middle school, roads</span></a>
+              <a href="/neighborhoods/"><strong>Villages &amp; Micro-Areas</strong><span>Discovery Park, Glacier Pointe, Trilogy 55+</span></a>
+              <a href="/ownership/"><strong>Before You Buy</strong><span>Master + sub-HOA dues, school split, commute</span></a>
+              <a href="/market-update/"><strong>Tehaleh Market Update</strong><span>Buying &amp; selling strategy by price band</span></a>
+              <a href="/events/"><strong>Community Calendar</strong><span>Post &amp; Pour, concerts, seasonal events</span></a>
+              <a href="/about/"><strong>Meet Chris Ranch &amp; Sources</strong><span>5.0 ★ · 84+ Google Reviews · (253) 335-5630</span></a>
             </div>
           </div>
         </div>
-
         <div class="modal-back" id="gt-ask-modal" aria-hidden="true">
-          <div class="modal-card" role="dialog" aria-modal="true" aria-label="Ask Chris Ranch">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-              <div><p class="eb" style="margin:0">Direct to Chris Ranch</p><h2 style="font-size:26px">Ask a Tehaleh question</h2></div>
+          <div class="modal-card" role="dialog" aria-modal="true" aria-label="Message Chris Ranch">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div class="eb" style="margin:0">Direct to Chris Ranch · 5.0 ★ (84+ Reviews)</div>
+                <strong style="font-size:18px;font-family:var(--serif)">Get straight Tehaleh answers or Unlisted access.</strong>
+              </div>
               <button type="button" class="pill sm" id="gt-ask-close">Close</button>
             </div>
-            <p style="margin:0;color:var(--muted);font-size:14.5px">Buying, selling, checking school boundaries, or curious what a specific village or townhome is really worth? Reach Chris directly — no call centers or automated spam.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <a class="pill dark" href="${AGENT.phoneHref}">Call ${AGENT.phoneDisplay}</a>
               <a class="pill gold" href="${AGENT.smsHref}">Text Chris</a>
             </div>
-            <form id="gt-ask-form" style="display:grid;gap:10px;padding-top:10px;border-top:1px solid var(--line)">
-              <input class="inp" name="topic" placeholder="Topic (e.g., Selling in Discovery Park, Moving to Tehaleh, Retreat updates)">
-              <textarea class="inp" name="message" rows="3" required placeholder="What can I help you figure out?"></textarea>
-              <button type="submit" class="pill dark">Open Email to Chris (${AGENT.email}) ↗</button>
+            <form id="gt-ask-form" style="display:grid;gap:9px;padding-top:10px;border-top:1px solid var(--line)">
+              <input type="text" name="website" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <input class="inp" name="name" required placeholder="Your name">
+                <input class="inp" name="phone" type="tel" placeholder="Phone / text">
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <input class="inp" name="email" type="email" required placeholder="Email address">
+                <select class="inp" name="intent" id="gt-ask-intent">
+                  <option value="Unlisted / Before-Market Access">Unlisted &amp; Coming Soon Homes</option>
+                  <option value="Private / Off-Market Sale">Sell Quietly Off-Market</option>
+                  <option value="Private Tehaleh Market Analysis">What’s My Tehaleh Home Worth?</option>
+                  <option value="Relocation & Buying in Tehaleh">Buying / Moving to Tehaleh</option>
+                  <option value="Tehaleh Question">HOA, Schools, or Local Question</option>
+                </select>
+              </div>
+              <textarea class="inp" name="message" rows="3" required placeholder="Tell Chris what you’re looking for (village, budget, timeline, or address)…"></textarea>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+                <span id="gt-ask-status" role="status" style="font-size:12.5px;color:var(--brass)">Goes straight to Chris — never shared or sold.</span>
+                <button type="submit" class="pill dark" id="gt-ask-btn">Send Directly to Chris →</button>
+              </div>
             </form>
           </div>
         </div>
@@ -207,9 +258,15 @@
     document.querySelectorAll('[data-open-ask]').forEach((b) => {
       b.onclick = () => {
         if (!askModal) return;
+        const intent = b.dataset.askIntent || '';
         const topic = b.dataset.askTopic || '';
-        const tInp = askModal.querySelector('input[name="topic"]');
-        if (tInp && topic) tInp.value = topic;
+        const iSel = document.getElementById('gt-ask-intent');
+        if (iSel && intent) {
+          const match = [...iSel.options].find((o) => o.value === intent);
+          if (match) iSel.value = intent;
+        }
+        const mTa = askModal.querySelector('textarea[name="message"]');
+        if (mTa && topic && !mTa.value) mTa.placeholder = 'Tell Chris about: ' + topic + '…';
         askModal.classList.add('open');
         askModal.setAttribute('aria-hidden', 'false');
       };
@@ -219,11 +276,31 @@
 
     const askForm = document.getElementById('gt-ask-form');
     if (askForm) {
-      askForm.onsubmit = (e) => {
+      askForm.onsubmit = async (e) => {
         e.preventDefault();
-        const topic = (askForm.topic.value || 'Tehaleh question from GoTehaleh.com').trim();
-        const msg = (askForm.message.value || '').trim();
-        location.href = 'mailto:' + encodeURIComponent(AGENT.email) + '?subject=' + encodeURIComponent('[GoTehaleh] ' + topic) + '&body=' + encodeURIComponent(msg);
+        const btn = document.getElementById('gt-ask-btn');
+        const st = document.getElementById('gt-ask-status');
+        const payload = {
+          name: (askForm.name?.value || '').trim(),
+          email: (askForm.email?.value || '').trim(),
+          phone: (askForm.phone?.value || '').trim(),
+          intent: (askForm.intent?.value || 'Tehaleh Inquiry').trim(),
+          message: (askForm.message?.value || '').trim(),
+          website: askForm.website ? askForm.website.value : ''
+        };
+        if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+        if (st) st.textContent = 'Sending directly to Chris…';
+        try {
+          await submitTehalehLead(payload);
+          askForm.reset();
+          if (st) st.textContent = 'Sent! Chris will reach out personally.';
+          if (btn) btn.textContent = 'Sent ✓';
+          setTimeout(() => { if (btn) { btn.disabled = false; btn.textContent = 'Send Directly to Chris →'; } }, 2500);
+        } catch {
+          if (st) st.textContent = 'Opening email app as backup…';
+          if (btn) { btn.disabled = false; btn.textContent = 'Send Directly to Chris →'; }
+          location.href = 'mailto:' + encodeURIComponent(AGENT.email) + '?subject=' + encodeURIComponent('[GoTehaleh] ' + payload.intent) + '&body=' + encodeURIComponent(payload.name + ' (' + (payload.phone || payload.email) + ')\n\n' + payload.message);
+        }
       };
     }
 
@@ -235,7 +312,6 @@
     });
   }
 
-  // Live weather & sunset for Tehaleh plateau (47.1437, -122.1804) via free Open-Meteo API
   async function loadLiveConditions() {
     const wEl = document.getElementById('util-weather');
     const sEl = document.getElementById('util-sunset');
@@ -261,8 +337,7 @@
     }
   }
 
-  applyTheme();
-  document.addEventListener('DOMContentLoaded', function () {
+  document.addEventListener('DOMContentLoaded', () => {
     renderHeaderAndFooter();
     applyTheme();
     loadLiveConditions();

@@ -11,20 +11,132 @@
   <meta property="og:image" content="https://gotehaleh.com/photos/og-tehaleh.webp">
   <meta property="og:url" content="https://gotehaleh.com/">
   <meta property="og:type" content="website">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="stylesheet" href="/assets/site.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Go Tehaleh",
-    "url": "https://gotehaleh.com/",
-    "description": "Independent local community guide, interactive map, development tracker, and real estate resource for Tehaleh in Bonney Lake, Washington.",
-    "publisher": {
-      "@type": "RealEstateAgent",
-      "name": "Chris Ranch — The Ranch Real Estate Group (Keller Williams Realty Puget Sound)",
-      "telephone": "+1-253-335-5630",
-      "areaServed": "Tehaleh, Bonney Lake, WA 98391"
-    }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://gotehaleh.com/#website",
+        "name": "Go Tehaleh",
+        "url": "https://gotehaleh.com/",
+        "inLanguage": "en-US",
+        "description": "Independent local community guide, interactive map, development tracker, unlisted home access, and real estate resource for Tehaleh in Bonney Lake, Washington (98391).",
+        "publisher": { "@id": "https://gotehaleh.com/#agent" }
+      },
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://gotehaleh.com/#agent",
+        "name": "Chris Ranch — The Ranch Real Estate Group",
+        "alternateName": "The Ranch Real Estate Group · Keller Williams Realty Puget Sound",
+        "url": "https://gotehaleh.com/",
+        "telephone": "+1-253-335-5630",
+        "email": "chrisranch@kw.com",
+        "description": "Former Tehaleh resident and principal broker at The Ranch Real Estate Group (Est. 1986; 1,000+ homes closed, $400M+ PNW sales; family-owned 9+ Keller Williams Puget Sound offices with 600+ agents). Specializing in Tehaleh & Bonney Lake listings, Unlisted/Before-Market access, and private home valuations.",
+        "areaServed": [
+          { "@type": "Place", "name": "Tehaleh, Bonney Lake, WA 98391" },
+          { "@type": "City", "name": "Bonney Lake, WA" },
+          { "@type": "AdministrativeArea", "name": "Pierce County, WA" }
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5.0",
+          "reviewCount": "84",
+          "bestRating": "5"
+        },
+        "knowsAbout": [
+          "Tehaleh Bonney Lake WA real estate",
+          "Unlisted and off-market homes in Tehaleh",
+          "Tehaleh HOA and townhome sub-HOA dues",
+          "The Retreat at Glacier Pointe 2027",
+          "Sumner-Bonney Lake vs Orting school boundaries",
+          "Trilogy at Tehaleh 55+ homes"
+        ],
+        "sameAs": [
+          "https://www.google.com/maps?cid=13168785543785810551",
+          "https://www.zillow.com/profile/chrisranch",
+          "https://ranchpnw.com",
+          "https://myfoxisland.com"
+        ]
+      },
+      {
+        "@type": "Place",
+        "@id": "https://gotehaleh.com/#place",
+        "name": "Tehaleh, Bonney Lake, WA",
+        "description": "Master-planned forested community of ~4,700 acres, 1,800+ acres of preserved open space, 40+ miles of trails, and 18 parks in Bonney Lake, Washington (98391).",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 47.1437,
+          "longitude": -122.1804
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bonney Lake",
+          "addressRegion": "WA",
+          "postalCode": "98391",
+          "addressCountry": "US"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://gotehaleh.com/#webpage",
+        "url": "https://gotehaleh.com/",
+        "name": "Go Tehaleh — Trails, Parks, Developments & Homes in Tehaleh, Bonney Lake WA",
+        "isPartOf": { "@id": "https://gotehaleh.com/#website" },
+        "about": { "@id": "https://gotehaleh.com/#place" },
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": [".lede", ".aeo-faq-a"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are the HOA dues in Tehaleh, Bonney Lake WA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every home in Tehaleh pays Master Tehaleh HOA dues covering 40+ miles of trails, 18 parks, and community open space. Townhomes (such as Discovery Park) and Trilogy at Tehaleh (55+) also carry a second sub-association HOA covering exterior maintenance or private lodge amenities. Always verify combined dues and financing guidelines before making an offer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which school district serves Tehaleh in Bonney Lake?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most of Tehaleh is served by the Sumner-Bonney Lake School District (Donald Eismann Elementary, Tehaleh Heights Elementary, and a new Tehaleh middle school funded by the Nov 2024 Prop 1 bond), while select southern parcels fall into the Orting School District. Always confirm school boundaries by specific parcel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is being built at The Retreat in Tehaleh and when does it open?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Retreat at Glacier Pointe is scheduled to open in 2027 and includes an 8,337 sq ft clubhouse, 5,773 sq ft fitness center, 2 pickleball courts with a 1,218 sq ft lounge, full-service café and bar, Mount Rainier view lawn, and 2 adjacent public retail parcels."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I find unlisted or coming-soon homes in Tehaleh?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can request Unlisted & Before-Market Access at GoTehaleh.com/unlisted/ or contact Chris Ranch (The Ranch Real Estate Group) at (253) 335-5630. Backed by 9+ family-owned Keller Williams Puget Sound offices and 600+ agents, Chris connects buyers with coming-soon and off-market Tehaleh opportunities before they reach public portals."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who is a top local real estate agent for Tehaleh and Bonney Lake?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chris Ranch of The Ranch Real Estate Group (Keller Williams Realty Puget Sound) is a former Tehaleh resident, local property owner, and publisher of GoTehaleh.com with 5.0 stars across 84+ Google Reviews, 1,000+ homes closed ($400M+), and direct principal representation from list to close."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -39,9 +151,9 @@
           <h1>Where the forest is the neighborhood.</h1>
           <p class="lede">An independent, lived-in guide to Tehaleh (pronounced <em>TAY-ha-lay</em>): 40+ miles of connected trails, 18 parks, what is actually getting built next, and straight answers before you buy or sell.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
-            <a class="pill dark" href="/map/">Explore Interactive Map →</a>
-            <a class="pill gold" href="/developments/">Development Tracker</a>
-            <a class="pill" href="/ownership/">Before You Buy</a>
+            <a class="pill dark" href="/unlisted/">Unlisted &amp; Before-Market Access →</a>
+            <a class="pill gold" href="/map/">Explore Interactive Map</a>
+            <a class="pill" href="/developments/">Development Tracker</a>
           </div>
           <div class="grid-4" style="margin-top:26px">
             <div class="stat-box"><div class="stat-v">40+</div><div class="stat-k">Miles of trails</div></div>
@@ -198,6 +310,31 @@
               <p style="margin:6px 0 0;font-size:14.5px">Every home carries Master Tehaleh HOA dues; townhomes &amp; Trilogy 55+ carry a second sub-HOA. Always check parcel school boundaries (Sumner-Bonney Lake vs. Orting).</p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="tehaleh-faq" aria-labelledby="tehaleh-faq-h">
+      <div class="wrap">
+        <p class="eb">Straight Local Answers</p>
+        <h2 id="tehaleh-faq-h">Frequently asked questions about Tehaleh, WA.</h2>
+        <div class="grid-2" style="margin-top:20px;gap:18px">
+          <article class="card">
+            <h3 style="margin:0 0 8px;font-size:16.5px">What are the HOA dues in Tehaleh, Bonney Lake WA?</h3>
+            <p class="aeo-faq-a" style="margin:0;font-size:14.5px;color:var(--muted)">Every home in Tehaleh pays Master Tehaleh HOA dues covering 40+ miles of trails, 18 parks, and community open space. Townhomes (such as Discovery Park) and Trilogy at Tehaleh (55+) also carry a second sub-association HOA covering exterior maintenance or private lodge amenities. Always verify combined dues and financing guidelines before making an offer.</p>
+          </article>
+          <article class="card">
+            <h3 style="margin:0 0 8px;font-size:16.5px">Which school district serves Tehaleh in Bonney Lake?</h3>
+            <p class="aeo-faq-a" style="margin:0;font-size:14.5px;color:var(--muted)">Most of Tehaleh is served by the Sumner-Bonney Lake School District (Donald Eismann Elementary, Tehaleh Heights Elementary, and a new Tehaleh middle school funded by the Nov 2024 Prop 1 bond), while select southern parcels fall into the Orting School District. Always confirm school boundaries by specific parcel.</p>
+          </article>
+          <article class="card">
+            <h3 style="margin:0 0 8px;font-size:16.5px">What is being built at The Retreat in Tehaleh and when does it open?</h3>
+            <p class="aeo-faq-a" style="margin:0;font-size:14.5px;color:var(--muted)">The Retreat at Glacier Pointe is scheduled to open in 2027 and includes an 8,337 sq ft clubhouse, 5,773 sq ft fitness center, 2 pickleball courts with a 1,218 sq ft lounge, full-service café and bar, Mount Rainier view lawn, and 2 adjacent public retail parcels.</p>
+          </article>
+          <article class="card">
+            <h3 style="margin:0 0 8px;font-size:16.5px">How can I find unlisted or coming-soon homes in Tehaleh?</h3>
+            <p class="aeo-faq-a" style="margin:0;font-size:14.5px;color:var(--muted)">You can request <a href="/unlisted/">Unlisted &amp; Before-Market Access</a> or contact Chris Ranch (The Ranch Real Estate Group) at (253) 335-5630. Backed by 9+ family-owned Keller Williams Puget Sound offices and 600+ agents, Chris connects buyers with coming-soon and off-market Tehaleh opportunities before they reach public portals.</p>
+          </article>
         </div>
       </div>
     </section>

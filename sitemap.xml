@@ -7,22 +7,28 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://gotehaleh.com/map/</loc>
+    <loc>https://gotehaleh.com/unlisted/</loc>
     <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://gotehaleh.com/developments/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://gotehaleh.com/map/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://gotehaleh.com/market-update/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://gotehaleh.com/neighborhoods/</loc>
@@ -40,12 +46,12 @@
     <loc>https://gotehaleh.com/events/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
   <url>
     <loc>https://gotehaleh.com/about/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.80</priority>
   </url>
 </urlset>
