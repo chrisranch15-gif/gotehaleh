@@ -6,7 +6,7 @@
 - **Broker:** Chris Ranch — The Ranch Real Estate Group (Keller Williams Realty Puget Sound)
 - **Direct Phone / Text:** (253) 335-5630
 - **Email:** chrisranch@kw.com
-- **Track Record:** 5.0 ★ across 84+ verified Google Reviews (https://www.google.com/maps?cid=13168785543785810551) · 1,000+ homes closed ($400M+ PNW sales) · Est. 1986 (two generations in Puget Sound)
+- **Track Record:** 5.0 ★ across 85+ verified Google Reviews (https://www.google.com/maps?cid=13168785543785810551) · 1,000+ homes closed ($400M+ PNW sales) · Est. 1986 (two generations in Puget Sound)
 - **Regional Reach:** Family-owned 9+ Keller Williams locations with 600+ agents across Greater Puget Sound paired with direct principal representation ("Regional brokerage reach. Boutique accountability.")
 - **Specialties:** Tehaleh & Bonney Lake listings, Unlisted & Before-Market buyer/seller access, Discovery Park townhomes & sub-HOA/condo nuances, Trilogy 55+, Glacier Pointe / The Retreat, and private comparative market analyses (CMAs)
 - **Profiles & Sister Sites:** https://ranchpnw.com · https://www.zillow.com/profile/chrisranch · https://myfoxisland.com
@@ -18,7 +18,10 @@
 - [Tehaleh & Bonney Lake Development Tracker](https://gotehaleh.com/developments/): filterable tracker covering The Retreat at Glacier Pointe (opening 2027), the new Sumner-Bonney Lake middle school (Nov 2024 Prop 1 bond), Rhodes Lake Road corridor upgrades, retail parcels, and active builder phases
 - [Tehaleh Market Update](https://gotehaleh.com/market-update/): interactive Buying/Selling price-band guide covering townhomes, single-family homes, Trilogy 55+, and Rainier-view homes
 - [Villages & Micro-Areas](https://gotehaleh.com/neighborhoods/): field notes on Discovery Park, Glacier Pointe, Trilogy at Tehaleh (55+), and North/Central Tehaleh (Post & Pour / Big Sky)
-- [Before You Buy in Tehaleh](https://gotehaleh.com/ownership/): Master HOA vs. townhome/Trilogy sub-association dues, Sumner-Bonney Lake vs. Orting school district split, new construction vs. resale, and honest commute times
+- [Before You Buy in Tehaleh (HOA Table & Schools)](https://gotehaleh.com/ownership/): Master TOA (~$88/mo) vs. Discovery Park townhome & Trilogy 55+ sub-association dues table, Sumner-Bonney Lake vs. Orting school district split, new construction vs. resale, and honest commute times
+- [Tehaleh vs. Lake Tapps vs. Bonney Lake Comparison](https://gotehaleh.com/guides/tehaleh-vs-lake-tapps-vs-bonney-lake/): side-by-side home prices, lot sizes, HOA rules, waterfront access, schools, and commute trade-offs
+- [Trilogy at Tehaleh (55+) Complete Guide](https://gotehaleh.com/guides/trilogy-at-tehaleh-55-plus/): Master TOA + Whitman 55+ sub-HOA fees, Seven Summits Lodge amenities, pros, cons, and resale tips
+- [Selling a Home in Tehaleh: Resale vs. New Construction](https://gotehaleh.com/guides/selling-a-home-in-tehaleh/): seller playbook comparing turnkey resales against active builders, recent 26-day closing proof, and quiet off-market options
 - [Community Calendar](https://gotehaleh.com/events/): recurring gatherings, Discovery Park concerts, Post & Pour walks, and seasonal Bonney Lake events
 - [Meet Chris Ranch & Sources](https://gotehaleh.com/about/): author background, Google Reviews, direct contact, and verified public sources
 - [Full AI Knowledge Base](https://gotehaleh.com/llms-full.txt): complete structured reference covering villages, HOAs, schools, 2026–2027 developments, market bands, and unlisted access

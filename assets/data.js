@@ -292,10 +292,22 @@ window.GOTEHALEH_DATA = {
       area: 'Schools',
       status: 'In Design / Planned',
       statusKind: 'brass',
-      timeline: 'Funded Nov 2024 · Planning & design active',
+      timeline: '100% design dev complete · Permitting 2026–2027 · Construction 2027–2028',
       img: '/photos/teh-rainier-boulevard.webp',
-      summary: 'Core centerpiece of the voter-approved $732M Sumner-Bonney Lake School District Proposition 1 bond. Site planning, educational specifications (Ed Specs), and design work are underway to relieve district-wide capacity pressure.',
+      summary: 'Funded by the voter-approved $732M Sumner-Bonney Lake Prop 1 bond, the planned 3-story, 900-student middle school has advanced past 100% design development drawings, ground-source heat pump test wells, and value engineering, with multi-use lighted synthetic turf fields designed to relieve Mountain View Middle School.',
       impact: 'Gives Tehaleh families a dedicated on-plateau middle school alongside Donald Eismann and Tehaleh Heights elementary schools.',
+      source: 'Sumner-Bonney Lake School District'
+    },
+    {
+      id: 'tehaleh-heights-expansion',
+      title: 'Tehaleh Heights Elementary Expansion',
+      area: 'Schools',
+      status: 'In Design / Planned',
+      statusKind: 'brass',
+      timeline: 'Site package bids & contractor prep underway (2026–2027)',
+      img: '/photos/teh-street-rainier.webp',
+      summary: 'Sumner-Bonney Lake School District is advancing classroom and site capacity upgrades for Tehaleh Heights Elementary alongside the new middle school pipeline.',
+      impact: 'Keeps K–5 elementary capacity aligned with Glacier Pointe and central Tehaleh household growth.',
       source: 'Sumner-Bonney Lake School District'
     },
     {

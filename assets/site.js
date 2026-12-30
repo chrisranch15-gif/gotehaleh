@@ -67,6 +67,7 @@
     if (p.startsWith('/market-update')) return 'market';
     if (p.startsWith('/neighborhoods')) return 'neighborhoods';
     if (p.startsWith('/ownership')) return 'ownership';
+    if (p.startsWith('/guides')) return 'guides';
     if (p.startsWith('/about')) return 'about';
     return 'today';
   }
@@ -140,12 +141,12 @@
                 <div style="max-width:640px">
                   <p class="eb" style="color:#C9A877;margin:0">Unlisted &amp; Before-Market Access · ${AGENT.team}</p>
                   <h2 style="margin:8px 0 8px;color:#fff;font-size:clamp(24px,3.2vw,36px)">Regional brokerage reach. Boutique accountability.</h2>
-                  <p style="margin:0;font-size:15px;color:#CFC9C0;line-height:1.6">Backed by 9+ family-owned Puget Sound offices (600+ agents) and 5.0 ★ across 84+ Google Reviews. Get early access to unlisted &amp; coming-soon Tehaleh homes, or request a private, data-backed market analysis directly from Chris Ranch.</p>
+                  <p style="margin:0;font-size:15px;color:#CFC9C0;line-height:1.6">Backed by 9+ family-owned Puget Sound offices (600+ agents) and 5.0 ★ across 85+ Google Reviews. Get early access to unlisted &amp; coming-soon Tehaleh homes, or request a private, data-backed market analysis directly from Chris Ranch.</p>
                 </div>
                 <div style="display:flex;gap:10px;flex-wrap:wrap">
                   <button type="button" class="pill gold" data-open-ask data-ask-intent="Unlisted / Before-Market Access" data-ask-topic="Unlisted Tehaleh Homes">Request Unlisted Access →</button>
                   <button type="button" class="pill" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.26)" data-open-ask data-ask-intent="Private Tehaleh Market Analysis" data-ask-topic="Tehaleh Home Valuation">What’s My Home Worth?</button>
-                  <a class="pill" style="background:transparent;color:#E7D7BF;border-color:rgba(231,215,191,.35)" href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">5.0 ★ · 84+ Google Reviews ↗</a>
+                  <a class="pill" style="background:transparent;color:#E7D7BF;border-color:rgba(231,215,191,.35)" href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">5.0 ★ · 85+ Google Reviews ↗</a>
                 </div>
               </div>
             </div>
@@ -182,9 +183,10 @@
               <div class="foot-col">
                 <h4>Moving &amp; Ownership</h4>
                 <a href="/unlisted/">Unlisted &amp; Before-Market Access</a>
-                <a href="/neighborhoods/">Villages &amp; Micro-Areas</a>
                 <a href="/ownership/">Before You Buy (HOA &amp; Schools)</a>
-                <a href="/market-update/">Tehaleh Market Update</a>
+                <a href="/guides/tehaleh-vs-lake-tapps-vs-bonney-lake/">Tehaleh vs. Lake Tapps vs. Bonney Lake</a>
+                <a href="/guides/trilogy-at-tehaleh-55-plus/">Trilogy at Tehaleh (55+) Guide</a>
+                <a href="/guides/selling-a-home-in-tehaleh/">Selling: Resale vs. New Construction</a>
               </div>
               <div class="foot-col">
                 <h4>Work with Chris</h4>
@@ -219,10 +221,13 @@
               <a href="/map/"><strong>Interactive Map</strong><span>15 parks, trails, dog parks &amp; schools</span></a>
               <a href="/developments/"><strong>Development Tracker</strong><span>The Retreat 2027, new middle school, roads</span></a>
               <a href="/neighborhoods/"><strong>Villages &amp; Micro-Areas</strong><span>Discovery Park, Glacier Pointe, Trilogy 55+</span></a>
-              <a href="/ownership/"><strong>Before You Buy</strong><span>Master + sub-HOA dues, school split, commute</span></a>
+              <a href="/ownership/"><strong>Before You Buy</strong><span>Master + sub-HOA dues table, schools, commute</span></a>
+              <a href="/guides/tehaleh-vs-lake-tapps-vs-bonney-lake/"><strong>Tehaleh vs. Lake Tapps vs. Bonney Lake</strong><span>Side-by-side lifestyle, lots &amp; prices</span></a>
+              <a href="/guides/trilogy-at-tehaleh-55-plus/"><strong>Trilogy at Tehaleh (55+)</strong><span>Seven Summits Lodge, HOA fees, pros &amp; cons</span></a>
+              <a href="/guides/selling-a-home-in-tehaleh/"><strong>Selling in Tehaleh</strong><span>Resale vs. new-construction builders playbook</span></a>
               <a href="/market-update/"><strong>Tehaleh Market Update</strong><span>Buying &amp; selling strategy by price band</span></a>
               <a href="/events/"><strong>Community Calendar</strong><span>Post &amp; Pour, concerts, seasonal events</span></a>
-              <a href="/about/"><strong>Meet Chris Ranch &amp; Sources</strong><span>5.0 ★ · 84+ Google Reviews · (253) 335-5630</span></a>
+              <a href="/about/"><strong>Meet Chris Ranch &amp; Sources</strong><span>5.0 ★ · 85+ Google Reviews · (253) 335-5630</span></a>
             </div>
           </div>
         </div>
